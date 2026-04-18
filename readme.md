@@ -1,47 +1,47 @@
-# telegram-to-markdown
+# 📜 telegram-to-markdown
 
-Convert Telegram chats into human-readable and LLM-friendly Markdown, keeping it simple and informative.
+Convert a Telegram chat into human-readable and LLM-friendly Markdown. Exports messages with their replies and attachments, but keeps the output minimalistic: as if you were reading the chat.
 
-Example output:
+> [!TIP]
+> Example output:
+> ```markdown
+> # Sleepy Cats
+> 
+> ## 2026-04-18
+> 
+> ### Luna · 08:12
+> 
+> mrrp
+> 
+> ### Mochi · 08:13
+> 
+> meow meow, breakfast soon?
+> 
+> ### Nori · 08:15
+> - Reply to: "meow meow, breakfast soon?"
+> 
+> **Absolutely**. The bowl is ~~empty~~ `under review`.
+> 
+> ### Poppy · 08:20
+> - Attached sticker: 😴
+> 
+> ### Bean · 08:24
+> - Forwarded from: Midnight Cats
+> - Attached photo
+> - Reactions: 😻 3, ❤️ 1
+> 
+> sleepy loaf formation detected
+> 
+> ### Theo · 08:31
+> - Attached poll: Best nap spot? (Multiple choice)
+>  - Sunny window
+>  - Fresh laundry
+>  - Human keyboard
+> ```
 
-```markdown
-# Cat Chat
+<br>
 
-## 2026-04-18
-
-### Luna · 09:12
-
-mrrp~
-
-### Milo · 09:13
-
-coming meow
-
-### Luna · 09:15
-- Reply to: "coming meow"
-
-Please bring the box.
-
-### Coco · 09:18
-- Forwarded from: Cat Notes
-- Attached file: nap-plan.pdf
-- Reactions: 👍 2, 😸 1
-
-I shared the plan. Please check **bedroom naps**, _feeding time_, ~~old toy list~~, and [today's tasks](https://example.com/tasks).
-
-### Nala · 09:21
-- Attached photo
-
-will be sleeping here
-
-### Luna · 09:24
-- Service: changed the chat title to "Sleepy Cat Chat"
-```
-
-## Setup
-
-### As dependency
-
+## Set up as dependency
 
 `telegram-to-markdown` is a Telethon package. Install with pip/uv/etc:
 
@@ -51,9 +51,9 @@ pip install telegram-to-markdown
 
 Compatible with [Folds](https://pcraft.dev/folds) bot framework (pass the bot as the client).
 
-### For one-off use
+## Set up for one-off use
 
-TGPy recommended for running scripts in Telegram :)
+TGPy is recommended for running scripts in Telegram!
 
 1. [Start TGPy](https://tgpy.dev)
 2. Install `telegram-to-markdown` to the TGPy environment
@@ -81,3 +81,7 @@ await export(client, chat, output_path, limit=1000)
 - chat: username/link of any chat or ID/title of a known chat. "me" for saved messages
 - output_path: optional output path or writable text stream
 - limit: number of recent messages
+
+## License
+
+MIT
