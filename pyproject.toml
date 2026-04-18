@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "telegram-to-markdown"
+version = "0.1.0"
+description = "Export Telegram chats to Markdown with Telethon."
+readme = "readme.md"
+requires-python = ">=3.12"
+keywords = ["telegram", "markdown", "telethon", "export"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Text Processing :: Markup",
+]
+dependencies = [
+    "telethon>=1.43.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "ty>=0.0.31",
+]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "src/telegram_to_markdown",
+    "tests",
+    "readme.md",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/telegram_to_markdown"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
